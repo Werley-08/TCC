@@ -1,0 +1,85 @@
+\chapter{Resultados e Discussão}
+\label{cap:resultados}
+
+Este capítulo apresenta os resultados obtidos a partir da aplicação das métricas estruturais nos sistemas SISO e Roomie. 
+Inicialmente, são apresentados os dados resultantes do processamento das métricas brutas e as estatísticas descritivas 
+geradas. Em seguida, os resultados são analisados considerando os atributos de acoplamento, coesão e complexidade estrutural, 
+buscando identificar semelhanças e diferenças entre os sistemas estudados. Por fim, é apresentada uma discussão geral dos 
+resultados, considerando os conceitos abordados na fundamentação teórica.
+
+\section{Visão Geral dos Resultados}
+\label{sec:visao-geral-resultados}
+
+A extração das métricas estruturais foi realizada por meio da ferramenta CK, conforme os procedimentos descritos na metodologia. 
+Os arquivos CSV originais gerados pela ferramenta foram preservados e disponibilizados para 
+consulta\footnote{Os arquivos CSV originais estão disponíveis em: \url{LINK_DOS_CSVS_ORIGINAIS}.}, e os resultados do 
+processamento realizado pelo \textit{script}, que incluem as estatísticas descritivas e os gráficos gerados, estão disponíveis em um repositório 
+público\footnote{Os dados processados e os gráficos estão disponíveis em: \url{LINK_DOS_RESULTADOS}.}.
+
+Após o processamento, foram consideradas 88 classes de produção do SISO e 88 do Roomie, totalizando 176 classes analisadas. 
+Para isso, foram desconsiderados os registros referentes a interfaces, enums e demais elementos que não correspondiam a 
+classes de produção, incluindo uma classe de teste identificada no SISO.
+
+A Tabela~\ref{tab:estatisticas-descritivas} apresenta as estatísticas descritivas obtidas para as seis métricas selecionadas, 
+considerando a média, a mediana, o desvio padrão populacional e os valores mínimo e máximo.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Estatísticas descritivas das métricas estruturais dos sistemas analisados}
+    \label{tab:estatisticas-descritivas}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{llrrrrrr}
+        \hline
+        \textbf{Sistema} &
+        \textbf{Métrica} &
+        \textbf{n} &
+        \textbf{Média} &
+        \textbf{Mediana} &
+        \textbf{DP} &
+        \textbf{Mín.} &
+        \textbf{Máx.} \\
+        \hline
+        SISO & CBO & 88 & 7,477 & 6,000 & 3,757 & 2 & 19 \\
+        SISO & Fan-In & 88 & 2,102 & 2,000 & 3,134 & 0 & 18 \\
+        SISO & Fan-Out & 88 & 7,477 & 6,000 & 3,757 & 2 & 19 \\
+        SISO & LCOM$^*$ & 51 & 0,097 & 0,000 & 0,201 & 0 & 0,830 \\
+        SISO & RFC & 88 & 3,841 & 0,500 & 6,510 & 0 & 44 \\
+        SISO & WMC & 88 & 2,545 & 1,000 & 3,689 & 0 & 26 \\
+        \hline
+        Roomie & CBO & 88 & 7,750 & 7,000 & 4,447 & 0 & 21 \\
+        Roomie & Fan-In & 88 & 2,330 & 2,000 & 2,632 & 0 & 13 \\
+        Roomie & Fan-Out & 88 & 7,750 & 7,000 & 4,447 & 0 & 21 \\
+        Roomie & LCOM$^*$ & 56 & 0,227 & 0,167 & 0,278 & 0 & 0,915 \\
+        Roomie & RFC & 88 & 4,909 & 1,000 & 8,465 & 0 & 55 \\
+        Roomie & WMC & 88 & 4,318 & 2,000 & 6,904 & 0 & 35 \\
+        \hline
+    \end{tabular}
+
+    \vspace{0.2cm}
+    \parbox{\linewidth}{
+        \footnotesize
+        Fonte: Elaborada pelo autor (2026).
+
+        Nota: n corresponde ao número de classes com valores definidos para cada métrica; DP representa o desvio padrão 
+        populacional.
+    }
+\end{table}
+
+Observa-se que a métrica LCOM$^*$ apresentou uma quantidade menor de valores definidos em comparação às demais métricas. 
+No SISO, foram identificados 37 registros com valores indefinidos, enquanto no Roomie foram identificados 32. A verificação 
+dos dados mostrou que esses registros correspondem a classes que possuem atributos, mas não apresentam métodos identificados 
+pela ferramenta CK.
+
+Conforme a implementação da LCOM$^*$ na ferramenta CK \cite{aniche-ck}, seu cálculo considera a quantidade de métodos da 
+classe e quantos desses métodos acessam cada atributo\footnote{A implementação da métrica está disponível no arquivo 
+\texttt{LCOMNormalized.java}: \url{https://github.com/mauricioaniche/ck/blob/master/src/main/java/com/github/mauricioaniche/ck/metric/LCOMNormalized.java}.}. 
+Quando uma classe possui atributos, mas nenhum método identificado, o cálculo envolve uma divisão por zero, produzindo 
+um valor indefinido (\textit{NaN}).
+
+Como esses valores não representam medidas válidas de coesão, optou-se por desconsiderá-los no cálculo das estatísticas 
+descritivas da LCOM$^*$. Essa decisão evita a atribuição de valores substitutos, como zero, que poderiam distorcer os 
+resultados, uma vez que valores menores dessa métrica estão associados à maior coesão. As classes afetadas foram mantidas 
+nas análises das demais métricas, para as quais apresentaram valores válidos.
+
+

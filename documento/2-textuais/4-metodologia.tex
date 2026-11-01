@@ -26,13 +26,13 @@ Engenharia de Software. Os sistemas foram implementados por equipes de estudante
 e foram selecionados por adotarem estilos arquiteturais distintos, possibilitando a investigação dos impactos dessas arquiteturas 
 sobre atributos relacionados à modularidade de software.
 
-O primeiro sistema analisado é o \textit{SISO}, desenvolvido na disciplina de Projeto Integrado II. Trata-se de uma aplicação web 
+O primeiro sistema analisado é o SISO, desenvolvido na disciplina de Projeto Integrado II. Trata-se de uma aplicação web 
 voltada ao gerenciamento de clínicas odontológicas, oferecendo funcionalidades relacionadas ao controle de usuários, cadastro de pacientes,
 prontuário eletrônico, anamnese, gerenciamento de tratamentos e agendamentos. O sistema foi concebido utilizando uma arquitetura em camadas,
 modelo no qual as responsabilidades da aplicação são distribuídas em níveis específicos, favorecendo a separação de interesses e a 
 organização estrutural do software \cite{fowler2003}.
 
-O segundo sistema analisado é o \textit{Roomie}, desenvolvido na disciplina de Projeto Integrado III. O sistema consiste em uma aplicação
+O segundo sistema analisado é o Roomie, desenvolvido na disciplina de Projeto Integrado III. O sistema consiste em uma aplicação
 móvel destinada a conectar pessoas que possuem vagas disponíveis em residências com indivíduos que buscam compartilhar moradia. Entre suas
 funcionalidades estão a publicação de anúncios, mecanismos de filtragem, sistema de compatibilidade entre usuários, troca de mensagens por 
 \textit{chat} e envio de notificações. Diferentemente do SISO, o Roomie foi estruturado segundo a arquitetura hexagonal, também conhecida como 
@@ -181,9 +181,10 @@ práticas das métricas, a análise comparativa será conduzida com base em crit
 \subsection{Processamento Automatizado dos Dados}
 \label{subsec:processamento-dados}
 
-Após a extração das métricas pela ferramenta CK, os relatórios gerados em formato \textit{CSV} (\textit{Comma-Separated Values}) serão 
-utilizados como entrada para um \textit{script} desenvolvido em Python. Esse \textit{script} será responsável por ler os arquivos de saída da 
-ferramenta, selecionar as métricas definidas nesta pesquisa e calcular as medidas estatísticas utilizadas na análise comparativa.
+Após a extração das métricas pela ferramenta CK, os relatórios gerados em formato CSV (\textit{Comma-Separated Values}) serão 
+utilizados como entrada para um \textit{script}\footnote{O código-fonte do \textit{script} está disponível em: \url{LINK_DO_SCRIPT}.} 
+desenvolvido em Python. Esse \textit{script} será responsável por ler os arquivos de saída da ferramenta, selecionar as 
+métricas definidas nesta pesquisa e calcular as medidas estatísticas utilizadas na análise comparativa.
 
 Para cada sistema e para cada métrica selecionada, serão calculadas medidas de estatística descritiva, incluindo média, mediana, 
 desvio padrão, valor mínimo e valor máximo. Essas medidas serão utilizadas para sumarizar a distribuição dos valores observados em 
@@ -193,9 +194,15 @@ dispersão dos valores em torno da média, e os valores mínimo e máximo permit
 Essa escolha considera que dados de medição de software podem apresentar distribuições não normais, assimétricas e com valores 
 extremos, exigindo cautela na interpretação das medidas estatísticas \cite{fenton2015}.
 
-Além do cálculo das medidas descritivas, o \textit{script} também será responsável pela geração de visualizações gráficas que auxiliem a 
-comparação entre os sistemas. Essas visualizações terão como objetivo representar a distribuição dos valores das métricas e facilitar 
-a identificação de diferenças, concentrações e possíveis valores extremos.
+Além do cálculo das estatísticas descritivas, o \textit{script} também será utilizado para gerar diagramas de caixa (\textit{boxplots}), 
+permitindo visualizar e comparar a distribuição dos valores das métricas nos dois sistemas. Segundo \citeonline{fenton2015}, 
+esse tipo de representação é adequado à análise de dados de medição de software, que frequentemente apresentam distribuições 
+não normais, pois permite observar a concentração, a dispersão e a presença de valores discrepantes.
+
+Os gráficos apresentam a mediana e o primeiro e terceiro quartis, que delimitam os 50\% centrais dos valores observados. 
+As hastes representam os valores mais extremos dentro dos limites estabelecidos pelo critério de 1,5 vez a amplitude 
+interquartil, enquanto os valores que ultrapassam esses limites são apresentados individualmente. Adicionalmente, foi 
+incluída a média aritmética, permitindo sua comparação visual com a mediana.
 
 A utilização de um \textit{script} para leitura, processamento e visualização dos dados busca reduzir intervenções manuais sobre os dados 
 gerados pela ferramenta CK, diminuindo a possibilidade de erros de manipulação e favorecendo a reprodutibilidade dos procedimentos 
@@ -228,44 +235,44 @@ e foram desenvolvidos em contexto acadêmico. Dessa forma, os resultados serão 
 estudo analisados, contribuindo para a compreensão de como diferentes estilos arquiteturais podem se refletir em métricas estruturais 
 de sistemas orientados a objetos.
 
-\section{Cronograma de Execução}
-\label{sec:cronograma-execucao}
+% \section{Cronograma de Execução}
+% \label{sec:cronograma-execucao}
 
-Esta seção apresenta o cronograma de execução das atividades previstas para a realização do TCC II, conforme descrito na Tabela \ref{tab:cronograma}.
+% Esta seção apresenta o cronograma de execução das atividades previstas para a realização do TCC II, conforme descrito na Tabela \ref{tab:cronograma}.
 
-\begin{table}[H]
-\centering
-\caption{Cronograma de execução do TCC II}
-\label{tab:cronograma}
+% \begin{table}[H]
+% \centering
+% \caption{Cronograma de execução do TCC II}
+% \label{tab:cronograma}
 
-\begin{tabular}{|p{7cm}|c|c|c|c|c|}
-\hline
-\textbf{Atividade} & \textbf{Ago} & \textbf{Set} & \textbf{Out} & \textbf{Nov} & \textbf{Dez} \\ \hline
+% \begin{tabular}{|p{7cm}|c|c|c|c|c|}
+% \hline
+% \textbf{Atividade} & \textbf{Ago} & \textbf{Set} & \textbf{Out} & \textbf{Nov} & \textbf{Dez} \\ \hline
 
-Revisão e ajustes do TCC I & X & & & & \\ \hline
+% Revisão e ajustes do TCC I & X & & & & \\ \hline
 
-Extração das métricas com a ferramenta CK & & X & & & \\ \hline
+% Extração das métricas com a ferramenta CK & & X & & & \\ \hline
 
-Desenvolvimento do \textit{script} de análise & & X & X & & \\ \hline
+% Desenvolvimento do \textit{script} de análise & & X & X & & \\ \hline
 
-Processamento dos dados & & & X & & \\ \hline
+% Processamento dos dados & & & X & & \\ \hline
 
-Análise dos dados processados & & & X & X & \\ \hline
+% Análise dos dados processados & & & X & X & \\ \hline
 
-Redação dos resultados e discussão & & & & X & \\ \hline
+% Redação dos resultados e discussão & & & & X & \\ \hline
 
-Elaboração da conclusão & & & & X & \\ \hline
+% Elaboração da conclusão & & & & X & \\ \hline
 
-Revisão geral do trabalho & & & & X & X \\ \hline
+% Revisão geral do trabalho & & & & X & X \\ \hline
 
-Adequação às normas da instituição & & & & & X \\ \hline
+% Adequação às normas da instituição & & & & & X \\ \hline
 
-Entrega da versão final & & & & & X \\ \hline
+% Entrega da versão final & & & & & X \\ \hline
 
-\end{tabular}
+% \end{tabular}
 
-\vspace{0.1cm}
-\par
-\centering{\footnotesize Fonte: Elaborado pelo autor (2026).}
+% \vspace{0.1cm}
+% \par
+% \centering{\footnotesize Fonte: Elaborado pelo autor (2026).}
 
-\end{table}
+% \end{table}
