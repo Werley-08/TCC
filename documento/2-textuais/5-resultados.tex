@@ -1,20 +1,20 @@
-\chapter{Resultados e Discussão}
+\chapter{Resultados}
 \label{cap:resultados}
 
 Este capítulo apresenta os resultados obtidos a partir da aplicação das métricas estruturais nos sistemas SISO e Roomie. 
 Inicialmente, são apresentados os dados resultantes do processamento das métricas brutas e as estatísticas descritivas 
 geradas. Em seguida, os resultados são analisados considerando os atributos de acoplamento, coesão e complexidade estrutural, 
-buscando identificar semelhanças e diferenças entre os sistemas estudados. Por fim, é apresentada uma discussão geral dos 
-resultados, considerando os conceitos abordados na fundamentação teórica.
+buscando identificar semelhanças e diferenças entre os sistemas estudados. Por fim, é apresentada uma síntese comparativa 
+dos resultados e as limiitações que podem ser identificadas no estudo.
 
-\section{Visão Geral dos Resultados}
-\label{sec:visao-geral-resultados}
+\section{Caracterização dos Dados Analisados}
+\label{sec:caracterizacao-dados}
 
 A extração das métricas estruturais foi realizada por meio da ferramenta CK, conforme os procedimentos descritos na metodologia. 
 Os arquivos CSV originais gerados pela ferramenta foram preservados e disponibilizados para 
-consulta\footnote{Os arquivos CSV originais estão disponíveis em: \url{LINK_DOS_CSVS_ORIGINAIS}.}, e os resultados do 
+consulta\footnote{Os arquivos CSV originais estão disponíveis em: \url{https://github.com/Werley-08/TCC/tree/main/analise/dados/brutos}.}, e os resultados do 
 processamento realizado pelo \textit{script}, que incluem as estatísticas descritivas e os gráficos gerados, estão disponíveis em um repositório 
-público\footnote{Os dados processados e os gráficos estão disponíveis em: \url{LINK_DOS_RESULTADOS}.}.
+público\footnote{Os dados processados e os gráficos estão disponíveis em: \url{https://github.com/Werley-08/TCC/tree/main/analise/dados/processados}.}.
 
 Após o processamento, foram consideradas 88 classes de produção do SISO e 88 do Roomie, totalizando 176 classes analisadas. 
 Para isso, foram desconsiderados os registros referentes a interfaces, enums e demais elementos que não correspondiam a 
@@ -82,4 +82,310 @@ descritivas da LCOM$^*$. Essa decisão evita a atribuição de valores substitut
 resultados, uma vez que valores menores dessa métrica estão associados à maior coesão. As classes afetadas foram mantidas 
 nas análises das demais métricas, para as quais apresentaram valores válidos.
 
+\section{Análise do Acoplamento}
+\label{sec:analise-acoplamento}
 
+\subsection{\textit{Coupling Between Object Classes} (CBO)}
+\label{subsec:analise-cbo}
+
+Os resultados da métrica CBO indicam valores relativamente próximos entre os sistemas analisados. O SISO apresentou média de 
+7,48 e mediana de 6, enquanto o Roomie apresentou média de 7,75 e mediana de 7. Conforme apresentado na 
+Figura~\ref{fig:boxplot-cbo}, as distribuições possuem considerável sobreposição, embora o Roomie apresente maior dispersão, 
+com desvio padrão de 4,45, em comparação a 3,76 no SISO. Os valores máximos também foram próximos, sendo 19 no SISO e 
+21 no Roomie.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Distribuição dos valores de CBO}
+    \includegraphics[width=0.85\textwidth]{figuras/boxplot_cbo.png}
+    \label{fig:boxplot-cbo}
+
+    \vspace{0.2cm}
+    \footnotesize Fonte: Elaborada pelo autor (2026).
+\end{figure}
+
+A análise das implementações revelou diferenças na organização dos componentes que ajudam a contextualizar esses resultados. 
+No SISO, as classes do domínio também representam entidades de persistência, utilizando diretamente recursos do JPA. No Roomie, 
+por outro lado, os modelos do núcleo são separados das entidades de persistência, localizadas na infraestrutura. Apesar dessa 
+separação, o Roomie não apresentou menor acoplamento médio, registrando valores de CBO ligeiramente superiores aos do SISO.
+
+Outro aspecto observado é que ambos os sistemas utilizam interfaces para estabelecer relações entre seus componentes. No SISO, 
+essas abstrações são empregadas entre controladores, serviços e repositórios, enquanto no Roomie são organizadas principalmente 
+por meio de portas de entrada e saída. Essa característica demonstra que ambos os sistemas utilizam interfaces como mecanismos 
+de abstração entre componentes, embora apresentem organizações arquiteturais distintas. Assim, a utilização de portas e 
+adaptadores no Roomie não se refletiu em valores inferiores de CBO no conjunto de classes analisadas.
+
+Dessa forma, os resultados indicam que os sistemas apresentam valores próximos de acoplamento segundo a métrica CBO, com média, 
+mediana e dispersão ligeiramente superiores no Roomie. Embora a métrica permita quantificar dependências entre classes, ela não 
+demonstra diretamente como essas relações estão organizadas ou se respeitam os limites definidos pela arquitetura. Portanto, 
+considerando os sistemas estudados, a implementação hexagonal não apresentou vantagem em relação à implementação em camadas 
+quanto aos valores de acoplamento mensurados pelo CBO, apesar das diferenças identificadas na organização de seus componentes.
+
+\subsection{\textit{Fan-In}}
+\label{subsec:analise-fanin}
+
+Os resultados da métrica \textit{Fan-In} também apresentaram médias próximas entre os sistemas, sendo 2,10 no SISO e 2,33 
+no Roomie, com mediana igual a 2 em ambos. Entretanto, a Figura~\ref{fig:boxplot-fanin} evidencia diferenças na distribuição 
+dos valores. O terceiro quartil do SISO foi igual a 2, enquanto o do Roomie foi igual a 4, indicando valores mais elevados na 
+parte superior da distribuição central do Roomie. Por outro lado, o SISO apresentou maior desvio padrão, de 3,13 contra 2,63, 
+além de um valor máximo de 18, superior ao máximo de 13 observado no Roomie.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Distribuição dos valores de \textit{Fan-In}}
+    \includegraphics[width=0.85\textwidth]{figuras/boxplot_fanin.png}
+    \label{fig:boxplot-fanin}
+
+    \vspace{0.2cm}
+    \footnotesize Fonte: Elaborada pelo autor (2026).
+\end{figure}
+
+A inspeção das implementações mostrou que os maiores valores de \textit{Fan-In} estão associados principalmente às classes 
+dos modelos de domínio. No SISO, destacam-se as classes \texttt{Paciente}, \texttt{ProfissionalDaSaude} e \texttt{Especialidade}, 
+com valores de 18, 12 e 11, respectivamente. Essas classes são utilizadas por diferentes componentes, incluindo serviços, 
+repositórios e mapeadores. No Roomie, os maiores valores foram encontrados nas classes \texttt{Usuario}, \texttt{UsuarioOfertante} 
+e \texttt{UsuarioInteressado}, com valores de 13, 10 e 8. Apesar da separação entre os modelos do núcleo e as entidades de 
+persistência, os modelos de domínio do Roomie também concentram referências provenientes de diferentes componentes da aplicação.
+
+Outro aspecto observado foi a presença de classes com \textit{Fan-In} igual a zero, sendo 38 no SISO e 35 no Roomie. Entre elas, 
+encontram-se componentes responsáveis por receber requisições HTTP, como \texttt{SessaoController}, no SISO, e 
+\texttt{MatchAdapterIn}, no Roomie. Esses valores não indicam necessariamente ausência de utilização, uma vez que esses 
+componentes são acessados por meio dos mecanismos do Spring, sem depender exclusivamente de referências explícitas entre classes. 
+Essa característica evidencia uma limitação da métrica na representação de determinadas relações estabelecidas pelo framework.
+
+Dessa forma, os resultados indicam que ambos os sistemas concentram suas maiores dependências de entrada em classes dos modelos 
+de domínio, apesar das diferenças em sua organização arquitetural. O Roomie apresentou média ligeiramente superior e valores 
+mais elevados na parte central da distribuição, enquanto o SISO apresentou maior dispersão e valores extremos mais altos, 
+concentrados em algumas classes. Portanto, a arquitetura hexagonal analisada não apresentou redução do \textit{Fan-In} médio 
+em relação à arquitetura em camadas, mas apresentou uma distribuição com valores máximos menos elevados. Esse resultado 
+evidencia diferenças na concentração das dependências de entrada, que não seriam identificadas apenas pela comparação das médias.
+
+\subsection{\textit{Fan-Out}}
+\label{subsec:analise-fanout}
+
+Os resultados da métrica \textit{Fan-Out} apresentaram média de 7,48 e mediana de 6 no SISO, enquanto o Roomie 
+obteve média de 7,75 e mediana de 7. O desvio padrão foi de 3,76 no SISO e 4,45 no Roomie, com valores máximos 
+de 19 e 21, respectivamente. Esses resultados são idênticos aos obtidos pela métrica CBO em todas as 176 classes 
+analisadas, resultando também em distribuições iguais, conforme apresentado na Figura~\ref{fig:boxplot-fanout}.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Distribuição dos valores de \textit{Fan-Out}}
+    \includegraphics[width=0.85\textwidth]{figuras/boxplot_fanout.png}
+    \label{fig:boxplot-fanout}
+
+    \vspace{0.2cm}
+    \footnotesize Fonte: Elaborada pelo autor (2026).
+\end{figure}
+
+A coincidência dos resultados foi investigada a partir da implementação das métricas na ferramenta CK \cite{aniche-ck}. 
+A análise dos arquivos \texttt{CBO.java} e \texttt{Coupling.java} mostrou que ambos utilizam procedimentos semelhantes 
+para identificar referências a outros tipos no código das classes\footnote{As implementações estão disponíveis nos arquivos 
+\texttt{CBO.java}: \url{https://github.com/mauricioaniche/ck/blob/master/src/main/java/com/github/mauricioaniche/ck/metric/CBO.java} 
+e \texttt{Coupling.java}: \url{https://github.com/mauricioaniche/ck/blob/master/src/main/java/com/github/mauricioaniche/ck/metric/Coupling.java}.}. 
+Enquanto o CBO armazena os tipos identificados em um conjunto, o \textit{Fan-Out} utiliza registros de dependências de 
+saída. Essa semelhança ajuda a explicar os valores idênticos observados nos sistemas estudados. Embora as métricas tenham 
+sido selecionadas antes da obtenção dos resultados, a sobreposição quantitativa foi identificada durante a análise dos 
+dados. Assim, verificou-se que, neste estudo, o \textit{Fan-Out} não acrescentou evidências quantitativas independentes 
+à comparação realizada pelo CBO.
+
+\section{Análise da Coesão}
+\label{sec:analise-coesao}
+
+\subsection{\textit{Lack of Cohesion in Methods$^*$} (LCOM$^*$)}
+\label{subsec:analise-lcom}
+
+Os resultados da métrica LCOM$^*$ apresentaram diferenças entre os sistemas analisados. O SISO obteve média de 0,097 e 
+mediana igual a zero, enquanto o Roomie apresentou média de 0,227 e mediana de 0,167. O desvio padrão também foi superior 
+no Roomie, com 0,278, em comparação a 0,201 no SISO. Considerando que valores menores de LCOM$^*$ estão associados à 
+maior coesão, os resultados indicam um comportamento mais favorável ao SISO entre as classes com valores definidos para 
+essa métrica.
+
+A Figura~\ref{fig:boxplot-lcom} evidencia essa diferença nas distribuições. No SISO, 40 das 51 classes com valores 
+definidos apresentaram LCOM$^*$ igual a zero, fazendo com que a mediana e os dois quartis coincidam nesse valor. 
+Consequentemente, a caixa do gráfico aparece praticamente sem altura, enquanto os valores positivos são representados 
+como discrepantes. No Roomie, 27 das 56 classes apresentaram valor zero, com mediana de 0,167 e terceiro quartil de 
+aproximadamente 0,333. Dessa forma, o Roomie apresentou maior dispersão e uma concentração menor de valores próximos de zero.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Distribuição dos valores de LCOM$^*$}
+    \includegraphics[width=0.85\textwidth]{figuras/boxplot_lcom_estrela.png}
+    \label{fig:boxplot-lcom}
+
+    \vspace{0.2cm}
+    \footnotesize Fonte: Elaborada pelo autor (2026).
+\end{figure}
+
+As implementações dos sistemas revelaram que parte dessa diferença está relacionada à declaração dos métodos nas classes. 
+No Roomie, optou-se por evitar o uso de Lombok no núcleo de domínio, buscando preservar a independência desses 
+componentes em relação à biblioteca. Seu uso, entretanto, foi mantido em componentes de infraestrutura, como 
+as entidades JPA. Assim, modelos do núcleo, como \texttt{Anuncio} e \texttt{Usuario}, possuem métodos de acesso 
+aos atributos declarados explicitamente, apresentando valores de LCOM$^*$ de 0,915 e 0,908, respectivamente.
+Como esses métodos geralmente acessam atributos específicos, sua presença contribui para elevar os valores da 
+métrica. Esse comportamento também pode ser observado no SISO, cuja classe \texttt{Usuario}, que possui métodos 
+declarados explicitamente, apresentou LCOM$^*$ de 0,830.
+
+Por outro lado, diversas classes do SISO utilizam Lombok para gerar métodos de acesso, que não são identificados 
+da mesma forma pela análise estática da CK. Como apresentado na Seção~\ref{sec:caracterizacao-dados}, classes que possuem 
+atributos, mas não apresentam métodos identificados pela ferramenta, produziram valores indefinidos e foram 
+desconsideradas nas estatísticas da LCOM$^*$. Além disso, a implementação da métrica atribui valor zero às 
+classes sem atributos, o que também não representa necessariamente elevada coesão. Essas características 
+influenciam a composição dos conjuntos de valores utilizados na comparação.
+
+Portanto, os resultados da LCOM$^*$ apresentaram menores valores de falta de coesão no SISO, considerando os registros 
+definidos obtidos pela ferramenta CK. O Roomie apresentou valores centrais superiores e maior dispersão, especialmente 
+em classes do núcleo que declaram explicitamente seus métodos de acesso. Entretanto, a diferença observada também 
+está relacionada às decisões de implementação dos sistemas, especialmente à opção por não utilizar Lombok no 
+núcleo de domínio do Roomie, visando preservar seu isolamento de bibliotecas externas.
+Como essa decisão influencia a declaração dos métodos e, consequentemente, os valores contabilizados pela CK, 
+os resultados não permitem atribuir as diferenças observadas na LCOM$^*$ exclusivamente aos estilos arquiteturais.
+
+\section{Análise da Complexidade}
+\label{sec:analise-complexidade}
+
+\subsection{\textit{Response for a Class} (RFC)}
+\label{subsec:analise-rfc}
+
+Os resultados da métrica RFC apresentaram valores superiores no Roomie, que obteve média de 4,91 e mediana de 1, enquanto o 
+SISO apresentou média de 3,84 e mediana de 0,5. O Roomie também apresentou maior desvio padrão, de 8,46, em comparação a 6,51 
+no SISO, além de um valor máximo de 55, superior ao máximo de 44 observado no SISO. Conforme apresentado na 
+Figura~\ref{fig:boxplot-rfc}, as distribuições são assimétricas, com concentração de valores baixos e presença de 
+valores discrepantes em ambos os sistemas. O terceiro quartil foi igual a 7 nos dois sistemas.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Distribuição dos valores de RFC}
+    \includegraphics[width=0.85\textwidth]{figuras/boxplot_rfc.png}
+    \label{fig:boxplot-rfc}
+
+    \vspace{0.2cm}
+    \footnotesize Fonte: Elaborada pelo autor (2026).
+\end{figure}
+
+A concentração de valores baixos foi semelhante nos dois sistemas, com 44 classes apresentando RFC igual a zero no SISO e 
+43 no Roomie. Considerando que a ferramenta CK contabiliza as invocações distintas de métodos identificadas no código das 
+classes, esses resultados indicam que aproximadamente metade das classes de cada sistema não apresentou invocações 
+contabilizadas. Esse comportamento pode ser observado tanto em classes sem métodos identificados quanto em componentes que 
+possuem métodos declarados, mas não realizam chamadas a outros métodos. Um exemplo é a classe \texttt{Anuncio}, do Roomie, 
+que possui 34 métodos e RFC igual a zero. Assim, a métrica permite observar a quantidade de invocações distintas realizadas 
+pelas classes, independentemente da quantidade de métodos que elas declaram.
+
+Embora o terceiro quartil tenha sido igual a 7 em ambos os sistemas, foram observadas diferenças entre as classes com valores 
+mais elevados. No Roomie, 21 classes apresentaram RFC superior a 7, enquanto no SISO foram identificadas 16. Isso indica que 
+uma parcela maior das classes do Roomie apresentou valores acima desse limite, comportamento que também se reflete nos maiores 
+valores de média e desvio padrão. Sob a perspectiva da complexidade estrutural, essas classes apresentam um conjunto mais amplo 
+de chamadas a métodos, o que pode exigir a compreensão de mais interações durante atividades de manutenção e teste. Assim, 
+uma das diferenças observadas está na maior frequência de valores elevados no Roomie, enquanto ambos os sistemas apresentam 
+uma concentração semelhante de classes com poucas invocações.
+
+\subsection{\textit{Weighted Methods per Class} (WMC)}
+\label{subsec:analise-wmc}
+
+Os resultados da métrica WMC apresentaram valores superiores no Roomie, que obteve média de 4,32 e mediana de 2, enquanto o 
+SISO apresentou média de 2,55 e mediana de 1. A diferença também foi observada no desvio padrão, sendo 6,90 no Roomie e 
+3,69 no SISO. Conforme apresentado na Figura~\ref{fig:boxplot-wmc}, ambos os sistemas apresentaram terceiro quartil igual a 5, 
+apesar das diferenças nas medianas. Entretanto, o Roomie apresentou maior quantidade de valores discrepantes, além de um 
+valor máximo de 35, superior ao máximo de 26 observado no SISO.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Distribuição dos valores de WMC}
+    \includegraphics[width=0.85\textwidth]{figuras/boxplot_wmc.png}
+    \label{fig:boxplot-wmc}
+
+    \vspace{0.2cm}
+    \footnotesize Fonte: Elaborada pelo autor (2026).
+\end{figure}
+
+A distribuição apresentou uma concentração de valores baixos em ambos os sistemas, com 37 classes obtendo WMC igual a zero 
+no SISO e 32 no Roomie. Entretanto, foram observadas diferenças entre as classes com valores mais elevados. No Roomie, 
+19 classes apresentaram WMC superior a 5, enquanto no SISO foram identificadas 13. Considerando valores superiores a 10, 
+essa diferença foi mais evidente, com 10 classes no Roomie e apenas 2 no SISO. Esses resultados indicam que o Roomie possui 
+uma quantidade maior de classes com valores elevados de WMC, contribuindo para a maior média e dispersão observadas.
+
+Nas implementações, foi possível observar diferentes características associadas a esses valores. No Roomie, as classes 
+\texttt{Usuario} e \texttt{Anuncio} apresentaram WMC de 35 e 34, respectivamente, correspondentes às suas quantidades de 
+métodos identificados pela CK. Nesses casos, os valores elevados estão relacionados principalmente à quantidade de métodos 
+declarados, incluindo métodos de acesso aos atributos, cuja presença no núcleo do Roomie já foi discutida na análise da 
+LCOM$^*$. Por outro lado, no SISO, a classe \texttt{SessaoService} apresentou WMC igual a 26, com apenas 10 métodos 
+identificados. Comportamento semelhante foi observado em \texttt{AnuncioService}, do Roomie, com WMC igual a 28 e 
+10 métodos. Nesses serviços, a diferença entre o WMC e a quantidade de métodos evidencia a contribuição de estruturas 
+de controle e condições presentes nas implementações.
+
+Portanto, os resultados do WMC indicam maior complexidade estrutural contabilizada no Roomie, principalmente pela maior quantidade 
+de classes com valores elevados. A análise das implementações também mostrou que esses valores possuem origens distintas. 
+Enquanto nos modelos do núcleo do Roomie os valores elevados estão associados principalmente à quantidade de métodos declarados, 
+nos serviços analisados de ambos os sistemas também há contribuição das estruturas de controle.
+
+\section{Síntese Comparativa dos Resultados}
+\label{sec:sintese-comparativa-resultados}
+
+A análise conjunta das métricas estruturais permitiu identificar semelhanças e diferenças entre os sistemas SISO e Roomie nos 
+atributos de acoplamento, coesão e complexidade. Embora o SISO tenha apresentado menores valores médios em todas as métricas, 
+a magnitude dessas diferenças e o comportamento das distribuições variaram conforme o indicador analisado. As métricas de 
+acoplamento apresentaram resultados mais próximos entre os sistemas, enquanto as métricas de falta de coesão e complexidade 
+evidenciaram diferenças mais perceptíveis.
+
+Em relação ao acoplamento, o CBO apresentou médias de 7,48 no SISO e 7,75 no Roomie, indicando quantidades próximas de 
+dependências contabilizadas por classe. O \textit{Fan-Out} reproduziu integralmente os resultados do CBO, não acrescentando 
+informações quantitativas independentes à comparação. Já o \textit{Fan-In}, apesar das médias próximas e medianas iguais, 
+apresentou diferenças na distribuição das dependências de entrada. O Roomie obteve terceiro quartil superior, enquanto o 
+SISO apresentou maior dispersão e valores máximos mais elevados. Esses resultados indicam que, embora a quantidade média 
+de dependências seja semelhante, sua concentração entre as classes apresenta diferenças. Assim, a separação mais explícita 
+entre domínio e infraestrutura no Roomie não esteve associada a uma redução dos valores médios de acoplamento em relação 
+ao SISO.
+
+Quanto à coesão, a LCOM$^*$ apresentou menores valores no SISO, com média de 0,097, em comparação a 0,227 no Roomie. 
+A diferença também foi observada nas medianas e na dispersão dos resultados. Entretanto, a interpretação desse indicador 
+deve considerar as características das classes incluídas na comparação. A declaração explícita de métodos de acesso no 
+núcleo do Roomie e o uso de Lombok em componentes dos dois sistemas influenciaram os valores calculados pela CK. 
+Dessa forma, os resultados demonstram menor falta de coesão contabilizada no SISO entre as classes com valores definidos, 
+mas não permitem estabelecer a mesma conclusão sobre a coesão dos sistemas independentemente dessas características de 
+implementação.
+
+Na análise da complexidade, as métricas RFC e WMC apresentaram médias e desvios padrão superiores no Roomie. No RFC, 
+ambos os sistemas concentraram aproximadamente metade das classes em valores iguais a zero, mas o Roomie apresentou 
+mais classes com RFC superior a 7, sendo 21 contra 16 no SISO. O WMC apresentou uma diferença mais evidente entre 
+os valores elevados, com 10 classes acima de 10 no Roomie e apenas 2 no SISO. Esses resultados indicam que uma 
+parcela maior das classes do Roomie apresenta quantidades elevadas de invocações distintas de métodos e de 
+complexidade contabilizada pelo WMC, respectivamente. A análise das implementações também mostrou que os valores 
+de WMC estão associados tanto à quantidade de métodos declarados quanto às estruturas de controle presentes nas classes.
+
+Considerando os três atributos avaliados, as diferenças mais perceptíveis entre os sistemas ocorreram nas métricas 
+LCOM$^*$, RFC e WMC, enquanto as médias de acoplamento permaneceram próximas. No Roomie, a declaração explícita de 
+métodos em classes do núcleo contribuiu para os valores mais elevados de LCOM$^*$ e WMC, enquanto uma quantidade 
+maior de classes apresentou valores elevados de RFC. Em relação ao acoplamento, apesar da separação mais explícita 
+entre domínio e infraestrutura no Roomie, o sistema não apresentou menores valores médios de CBO e \textit{Fan-In} 
+em comparação ao SISO.
+
+Portanto, considerando os sistemas estudados, o SISO apresentou resultados quantitativamente mais favoráveis nas métricas 
+estruturais avaliadas, com menores valores médios de acoplamento, falta de coesão e complexidade. Embora o Roomie apresente 
+uma separação mais explícita entre domínio e infraestrutura, essa organização não esteve associada a melhores resultados nos 
+indicadores analisados. Essa conclusão, entretanto, se restringe às duas implementações comparadas, que possuem funcionalidades 
+e decisões de implementação distintas. Assim, os resultados não permitem afirmar que a arquitetura em camadas seja, de modo geral, 
+superior à arquitetura hexagonal em termos de modularidade.
+
+\section{Limitações do Estudo}
+\label{sec:limitacoes-estudo}
+
+Uma das limitações deste estudo está relacionada à quantidade e às características dos sistemas analisados. A comparação 
+foi realizada entre dois sistemas, sendo um organizado em arquitetura em camadas e outro em arquitetura hexagonal. Embora 
+ambos utilizem Java e Spring Boot, possuem funcionalidades e responsabilidades distintas, o que pode influenciar os valores 
+das métricas estruturais. Dessa forma, as diferenças observadas não podem ser atribuídas exclusivamente aos estilos 
+arquiteturais, uma vez que também refletem as particularidades de cada implementação.
+
+A utilização da ferramenta CK também introduz particularidades que devem ser consideradas na interpretação dos resultados. 
+Na LCOM$^*$, a presença de métodos gerados pelo Lombok e de métodos declarados explicitamente influenciou os valores 
+contabilizados. Além disso, foram identificados registros indefinidos, que precisaram ser desconsiderados nas estatísticas 
+dessa métrica, e classes sem atributos às quais a implementação atribuiu valor zero. Essas características afetam a composição 
+dos conjuntos analisados e exigem cautela na comparação dos indicadores de coesão entre os sistemas.
+
+Outra particularidade foi observada nas métricas CBO e \textit{Fan-Out}, que produziram valores idênticos para todas as classes 
+analisadas. Como resultado, essas métricas não forneceram evidências quantitativas independentes sobre o acoplamento, 
+reduzindo a variedade de informações obtidas a partir dos indicadores selecionados para esse atributo.
+
+Por fim, a avaliação foi baseada em métricas extraídas por análise estática do código-fonte, sem a realização de atividades 
+práticas de manutenção nos sistemas. Dessa forma, embora os resultados permitam comparar características de acoplamento, coesão 
+e complexidade estrutural, não foi possível verificar como essas diferenças se manifestariam durante modificações no código, 
+como na quantidade de classes afetadas pela implementação de uma nova funcionalidade ou pela correção de um comportamento existente.

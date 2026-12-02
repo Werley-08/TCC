@@ -3,7 +3,7 @@
 
 Este capítulo apresenta os procedimentos adotados para condução da pesquisa. Inicialmente, são caracterizados os sistemas analisados. 
 Em seguida, é descrito o fluxo metodológico adotado, composto pela extração das métricas estruturais, processamento automatizado dos 
-dados e análise dos dados processados. Por fim, é apresentado o cronograma de execução.
+dados e análise dos dados processados.
 
 A Figura \ref{fig:fluxo-metodologico} apresenta uma visão geral do fluxo metodológico adotado nesta pesquisa.
 
@@ -82,13 +82,13 @@ das métricas, o processamento automatizado dos dados e a análise dos dados pro
 \subsection{Extração das Métricas Estruturais}
 \label{subsec:extracao-metricas}
 
-A primeira etapa consiste na extração das métricas estruturais a partir do código-fonte dos sistemas selecionados. A coleta será realizada 
+A primeira etapa consiste na extração das métricas estruturais a partir do código-fonte dos sistemas selecionados. A coleta é realizada 
 por meio de análise estática, abordagem na qual as métricas são obtidas diretamente a partir da estrutura do software, sem a necessidade 
 de executar as aplicações \cite{sommerville2011}. Essa estratégia é adequada ao objetivo desta pesquisa, uma vez que o estudo se concentra 
 em atributos internos relacionados à organização estrutural dos sistemas.
 
-Para a extração das métricas será utilizada a ferramenta CK, desenvolvida por Maurício Aniche. A ferramenta realiza análise estática de 
-projetos Java e gera relatórios contendo métricas em nível de classe e de método \cite{aniche-ck}. Nesta pesquisa, serão utilizados 
+Para a extração das métricas foi utilizada a ferramenta CK, desenvolvida por Maurício Aniche. A ferramenta realiza análise estática de 
+projetos Java e gera relatórios contendo métricas em nível de classe e de método \cite{aniche-ck}. Nesta pesquisa, foram utilizados 
 exclusivamente os dados extraídos em nível de classe, pois o foco do estudo está na organização estrutural dos sistemas e não na 
 complexidade individual de métodos específicos. A ferramenta CK\footnote{\url{https://github.com/mauricioaniche/ck}} encontra-se
 disponível para consulta em seu repositório público.
@@ -144,8 +144,10 @@ Indica o conjunto de respostas potenciais associado a uma classe. Na ferramenta 
 pela contagem de invocações únicas de métodos identificadas na classe por meio de análise estática \cite{aniche-ck}. \\ \hline
 
 WMC &
-Indica a complexidade de uma classe. Na ferramenta CK, é calculado como o número de instruções de ramificação presentes nos 
-métodos da classe \cite{aniche-ck}. \\ \hline
+Indica a complexidade de uma classe. Na documentação da ferramenta CK, a métrica é descrita como uma medida da 
+complexidade de McCabe, baseada na contagem de instruções de ramificação \cite{aniche-ck}. Sua implementação também considera 
+uma contribuição inicial para cada método declarado, além das estruturas de controle e condições identificadas 
+no código \\ \hline 
 
 \textit{Fan-In} &
 Conta o número de dependências de entrada de uma classe. Na ferramenta CK, corresponde ao número de classes que referenciam 
@@ -161,7 +163,14 @@ referência identificadas por análise estática \cite{aniche-ck}. \\ \hline
 
 \vspace{0.1cm}
 \par
-\centering{\footnotesize Fonte: Elaborado pelo autor (2026).}
+\centering{
+    \footnotesize
+    Fonte: Elaborado pelo autor (2026).
+
+    Nota: A implementação da métrica WMC não é documentada pelo desenvolvedor, mas pode ser consultada no arquivo
+    \texttt{WMC.java}, disponível em:
+    \url{https://github.com/mauricioaniche/ck/blob/master/src/main/java/com/github/mauricioaniche/ck/metric/WMC.java}.
+}
 \end{quadro}
 
 Convém observar que as definições apresentadas no Quadro \ref{quad:metricas} apresentam variações em relação às proposições conceituais 
@@ -175,26 +184,26 @@ Para a métrica RFC, a documentação da ferramenta CK indica uma limitação re
 métodos sobrecarregados com a mesma quantidade de parâmetros e tipos diferentes.
 
 Para garantir consistência na comparação, as mesmas definições operacionais, a mesma ferramenta e os mesmos procedimentos de extração 
-serão aplicados aos dois sistemas analisados. Dessa forma, ainda que existam variações entre definições conceituais e implementações 
-práticas das métricas, a análise comparativa será conduzida com base em critérios uniformes de mensuração.
+foram aplicados aos dois sistemas analisados. Dessa forma, ainda que existam variações entre definições conceituais e implementações 
+práticas das métricas, a análise comparativa foi conduzida com base em critérios uniformes de mensuração.
 
 \subsection{Processamento Automatizado dos Dados}
 \label{subsec:processamento-dados}
 
-Após a extração das métricas pela ferramenta CK, os relatórios gerados em formato CSV (\textit{Comma-Separated Values}) serão 
-utilizados como entrada para um \textit{script}\footnote{O código-fonte do \textit{script} está disponível em: \url{LINK_DO_SCRIPT}.} 
-desenvolvido em Python. Esse \textit{script} será responsável por ler os arquivos de saída da ferramenta, selecionar as 
+Após a extração das métricas pela ferramenta CK, os relatórios gerados em formato CSV (\textit{Comma-Separated Values}) foram 
+utilizados como entrada para um \textit{script}\footnote{O código-fonte do \textit{script} está disponível em: \url{https://github.com/Werley-08/TCC/blob/main/analise/script/analise_metricas.py}.} 
+desenvolvido em Python. Esse \textit{script} foi responsável por ler os arquivos de saída da ferramenta, selecionar as 
 métricas definidas nesta pesquisa e calcular as medidas estatísticas utilizadas na análise comparativa.
 
-Para cada sistema e para cada métrica selecionada, serão calculadas medidas de estatística descritiva, incluindo média, mediana, 
-desvio padrão, valor mínimo e valor máximo. Essas medidas serão utilizadas para sumarizar a distribuição dos valores observados em 
-cada métrica. A média será considerada como uma medida geral de tendência central, enquanto a mediana será analisada em conjunto, 
-especialmente em distribuições que apresentem assimetria ou valores extremos. O desvio padrão será utilizado como indicador da 
+Para cada sistema e para cada métrica selecionada, foram calculadas medidas de estatística descritiva, incluindo média, mediana, 
+desvio padrão, valor mínimo e valor máximo. Essas medidas foram utilizadas para sumarizar a distribuição dos valores observados em 
+cada métrica. A média foi considerada como uma medida geral de tendência central, enquanto a mediana foi analisada em conjunto, 
+especialmente em distribuições que apresentem assimetria ou valores extremos. O desvio padrão foi utilizado como indicador da 
 dispersão dos valores em torno da média, e os valores mínimo e máximo permitirão observar a amplitude dos resultados obtidos. 
 Essa escolha considera que dados de medição de software podem apresentar distribuições não normais, assimétricas e com valores 
 extremos, exigindo cautela na interpretação das medidas estatísticas \cite{fenton2015}.
 
-Além do cálculo das estatísticas descritivas, o \textit{script} também será utilizado para gerar diagramas de caixa (\textit{boxplots}), 
+Além do cálculo das estatísticas descritivas, o \textit{script} também foi utilizado para gerar diagramas de caixa (\textit{boxplots}), 
 permitindo visualizar e comparar a distribuição dos valores das métricas nos dois sistemas. Segundo \citeonline{fenton2015}, 
 esse tipo de representação é adequado à análise de dados de medição de software, que frequentemente apresentam distribuições 
 não normais, pois permite observar a concentração, a dispersão e a presença de valores discrepantes.
@@ -213,25 +222,25 @@ estruturais observados nos dois sistemas analisados.
 \label{subsec:analise-dos-dados}
 
 A etapa final consiste na análise comparativa e na interpretação dos valores obtidos para os sistemas SISO e Roomie. 
-A comparação será realizada métrica por métrica, considerando as medidas descritivas calculadas e as visualizações 
+A comparação foi realizada métrica por métrica, considerando as medidas descritivas calculadas e as visualizações 
 gráficas geradas pelo \textit{script} em Python.
 
-A análise buscará identificar semelhanças e diferenças nos indicadores estruturais associados à modularidade, 
+A análise buscou identificar semelhanças e diferenças nos indicadores estruturais associados à modularidade, 
 observando a concentração dos dados, a variação entre as classes e a ocorrência de possíveis valores extremos. 
-As métricas CBO, \textit{Fan-In} e \textit{Fan-Out} serão consideradas na análise das dependências entre classes; a métrica LCOM* 
-será utilizada como indicador relacionado à coesão interna; e as métricas RFC e WMC serão consideradas na análise 
+As métricas CBO, \textit{Fan-In} e \textit{Fan-Out} foram consideradas na análise das dependências entre classes; a métrica LCOM* 
+foi utilizada como indicador relacionado à coesão interna; e as métricas RFC e WMC foram consideradas na análise 
 da complexidade estrutural e do potencial de interação das classes.
 
-Os resultados serão interpretados com base nos conceitos discutidos na fundamentação teórica, especialmente modularidade, 
-acoplamento, coesão e complexidade. Nesse sentido, será observado como a arquitetura em camadas adotada no SISO e a arquitetura 
+Os resultados foram interpretados com base nos conceitos discutidos na fundamentação teórica, especialmente modularidade, 
+acoplamento, coesão e complexidade. Nesse sentido, foi observado como a arquitetura em camadas adotada no SISO e a arquitetura 
 hexagonal adotada no Roomie se refletem nos indicadores estruturais extraídos.
 
 A comparação não tem como objetivo avaliar qual sistema é funcionalmente melhor ou mais eficiente em termos de desempenho. Os 
-valores obtidos serão interpretados como indicadores quantitativos relacionados à organização estrutural dos sistemas, e não 
+valores obtidos foram interpretados como indicadores quantitativos relacionados à organização estrutural dos sistemas, e não 
 como medidas absolutas de qualidade arquitetural.
 
-A interpretação dos resultados considerará o escopo da pesquisa, uma vez que os sistemas analisados pertencem a domínios distintos 
-e foram desenvolvidos em contexto acadêmico. Dessa forma, os resultados serão discutidos como evidências observadas nos objetos de 
+A interpretação dos resultados considerou o escopo da pesquisa, uma vez que os sistemas analisados pertencem a domínios distintos 
+e foram desenvolvidos em contexto acadêmico. Dessa forma, os resultados foram discutidos como evidências observadas nos objetos de 
 estudo analisados, contribuindo para a compreensão de como diferentes estilos arquiteturais podem se refletir em métricas estruturais 
 de sistemas orientados a objetos.
 
